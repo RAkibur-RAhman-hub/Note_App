@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useState, useEffect}  from 'react'
 import NoteOutput from './NoteOutput.jsx'
 
 
@@ -7,8 +7,20 @@ const NoteInput = () => {
     const [ noteTitle, setNoteTitle] = useState("")
     const [ noteMessage, setNoteMessage] = useState("")
     const [ noteDate, setDate] = useState("")
-    const [ notes, setNotes] = useState([])
+    const [ notes, setNotes] = useState(() =>{
+        const savedNotes = localStorage.getItem("notes")
+        if (savedNotes) {
+            return JSON.parse(savedNotes)
+        } else {
+            return []
+        }
+    })
+
     const newNote = [...notes]
+
+    useEffect(() => {
+        localStorage.setItem("notes", JSON.stringify(notes))
+    }, [notes])
 
     const handleSubmit = (e) => {
         e.preventDefault()
@@ -25,9 +37,9 @@ const NoteInput = () => {
     const deleteNote = (indexToDelete) => {
     const updatedNotes = notes.filter((_, idx) => idx !== indexToDelete)
     setNotes(updatedNotes)
-  }
+    }
 
-  return (
+    return (
     <div className='flex flex-row h-screen w-screen bg-gray-200'>
       <div className= " h-screen w-1/2 p-8 mt-10 flex flex-col  gap-4">
 
