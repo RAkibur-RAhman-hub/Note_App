@@ -37,13 +37,13 @@ const NoteInput = () => {
 
         <form className='flex flex-col gap-4  rounded-lg shadow-md p-4 bg-gray-100 w-full' onSubmit={(e) => handleSubmit(e)}>
 
-            <input type="text" placeholder="Enter your name " className='border-4 w-full p-2 outline-none'
+            <input type="text" placeholder="Note title " className='border-4 w-full p-2 outline-none'
                 value={noteTitle}
                 onChange={(e) => setNoteTitle(e.target.value)}
             /> 
             <input type="date" value={noteDate}  className='border-4 w-full p-2 outline-none' onChange={(e)=> setDate(e.target.value)} />
 
-            <textarea placeholder="Enter your message" className='border-4 w-full h-30 flex items-start outline-none flex-row font-medium p-2'
+            <textarea placeholder="Note message" className='border-4 w-full h-30 flex items-start outline-none flex-row font-medium p-2'
                 value={noteMessage}
                 onChange={(e) => setNoteMessage(e.target.value)}
             />
